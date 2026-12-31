@@ -1,4 +1,4 @@
-# Mini-SIEM: Sentinel + LogRecon
+# LogSentry: Sentinel + LogRecon
 
 This project is split into two separate systems that communicate through a REST API:
 
