@@ -30,6 +30,8 @@ soc-sentinel/
 2. Install dependencies:
    ```bash
    pip install -r requirements.txt
+
+   pip install -e .
    ```
 3. Copy `.env.example` to `.env` and fill in credentials:
    ```bash
@@ -37,5 +39,5 @@ soc-sentinel/
    ```
 4. Run the pipeline:
    ```bash
-   python scripts/run_pipeline.py
+    python scripts/run_pipeline.py --log <log-file> --no-llm
    ```
