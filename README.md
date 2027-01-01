@@ -32,7 +32,7 @@ flowchart LR
 ## Table of contents
 
 - [What Sentinel does](#what-sentinel-does)
-- [demonstration](#Demo: detecting a brute-force SSH attack)
+- [Demonstration](#demo-detecting-a-brute-force-ssh-attack)
 - [Sentinel progress](#sentinel-progress)
 - [What LogRecon is for](#what-logrecon-is-for)
 - [LogRecon progress](#logrecon-progress)
