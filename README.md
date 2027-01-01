@@ -32,6 +32,7 @@ flowchart LR
 ## Table of contents
 
 - [What Sentinel does](#what-sentinel-does)
+- [demonstration][#Demo: detecting a brute-force SSH attack]
 - [Sentinel progress](#sentinel-progress)
 - [What LogRecon is for](#what-logrecon-is-for)
 - [LogRecon progress](#logrecon-progress)
@@ -50,6 +51,27 @@ Sentinel reads the raw log (for now, the SSH `auth.log`) and decides, based on r
 5. **ML layer** (Isolation Forest): detects anomalies that fixed rules do not cover.
 6. **LLM triage** (local Ollama, for privacy): gives a more "human" second opinion on what the previous steps flagged, before it becomes a real alert.
 7. At the end, whatever survives the whole pipeline is sent to LogRecon through the REST API.
+
+## Demo: detecting a brute-force SSH attack
+
+To validate the detection pipeline end to end, I attacked a Debian VM on an
+isolated network using Hydra, then fed the resulting auth.log into Sentinel.
+
+**Setup:** Debian 12 VM (QEMU/KVM), SSH exposed, isolated libvirt network.
+
+**Attack:**
+![wordlist used](docs/images/wordlist)
+![Hydra attack](docs/images/hydra-attack.png)
+
+**Result — Sentinel detected the attack:**
+![Pipeline summary](docs/images/pipeline-summary.png)
+
+- 31 events parsed from the log
+- 2 alerts raised: *Multiple failed logins* (medium) and *SSH Login Attempt
+  With Invalid User* (low)
+- Mapped to MITRE ATT&CK **T1110 — Brute Force**
+
+![Alert report](docs/images/alert-report.png)
 
 ## Sentinel progress
 
