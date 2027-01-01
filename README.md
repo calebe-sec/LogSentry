@@ -114,7 +114,7 @@ LogRecon **does not decide what an alert is**; that responsibility belongs to Se
     - [x] `GET /api/alerts`: lists/filters alerts, with pagination
 - [x] **Step 5: Service-to-service authentication** (simple API key between Sentinel and LogRecon)
 - [x] **Step 6: Dashboard** (plain HTML/CSS/JS consuming the API: table of recent events, counter by severity, chart of events per hour)
-- [ ] **Step 7: GitHub polish** (the repository's own README, dashboard screenshots, sample log included)
+- [x] **Step 7: GitHub polish** (the repository's own README, dashboard screenshots, sample log included)
 
 ---
 
