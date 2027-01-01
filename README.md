@@ -60,7 +60,7 @@ isolated network using Hydra, then fed the resulting auth.log into Sentinel.
 **Setup:** Debian 12 VM (QEMU/KVM), SSH exposed, isolated libvirt network.
 
 **Attack:**
-![wordlist used](docs/images/wordlist)
+![wordlist used](docs/images/wordlist.png)
 ![Hydra attack](docs/images/hydra-attack.png)
 
 **Result — Sentinel detected the attack:**
